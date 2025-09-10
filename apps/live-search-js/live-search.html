@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search</title>
+</head>
+<body>
+    <div>
+        <h2>Live Search</h2>
+        <input type="text" name="search" id="search" />
+        <hr />
+        <div id="results">
+
+        </div>
+    </div>
+
+    <script type="module">
+
+        function mockData(query) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const fakeData = ["apple", "banana", 'carrot', 'apricot', 'avocado'];
+                    const results = fakeData.filter((item) => {
+                        return item.toLowerCase().includes(query.toLowerCase());
+                    });
+                    resolve(results);
+                }, 800);
+            });
+        }
+
+        function debounce(func, delay) {
+            let timer;
+            return function(...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    func.apply(this, args);
+                }, delay);
+            }
+        }
+
+        
+        const searchField = document.querySelector("#search");
+        const resultsEl = document.querySelector("#results");
+
+        function renderResults(searchResult) {
+            if(searchResult.length === 0) {
+                resultsEl.innerHTML = "No Results Found."
+            } else {
+                resultsEl.innerHTML = `
+                    <ul>
+                        ${searchResult.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                `;
+            }
+        }
+
+        const searchCache = {};
+
+        async function handleSearch(query) {
+            resultsEl.innerHTML = `<p>Searching for <strong>${query}</strong>...</p>`;
+            let searchResult = null;
+            if(searchCache[query]) {
+                searchResult = searchCache[query];
+                console.log('resulting from cache');
+            } else {
+                console.log('performing search.');
+                searchResult = await mockData(query);
+                searchCache[query] = searchResult;
+            }
+            renderResults(searchResult);
+        }
+
+        const performSearch = debounce(handleSearch, 500);
+        
+
+        searchField.addEventListener("input", (event) => {
+            const query = event.target.value.trim();
+            if(query.length > 0) {
+                performSearch(event.target.value);
+            } else {
+                resultsEl.innerHTML = '';
+            }
+        });
+
+    </script>
+</body>
+</html>

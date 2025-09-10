@@ -1,0 +1,68 @@
+# ================================
+# pnpm / Node.js Project .gitignore
+# ================================
+
+# pnpm store (per-project virtual store)
+.pnpm/
+
+# Node modules (symlinks to pnpm store)
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Diagnostic reports (Node.js)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage (e.g. nyc, jest, vitest)
+coverage/
+*.lcov
+
+# Build outputs
+dist/
+build/
+out/
+
+# TypeScript
+*.tsbuildinfo
+
+# Env files (if you use them)
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+out/
+.tmp/
+temp/
+.vite/
+vite.config.ts.timestamp-*
+.svelte-kit/
+
+# IDE / Editor junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Optional: lockfiles from other package managers
+package-lock.json
+yarn.lock
